@@ -149,7 +149,7 @@ function TimeRangeControl({ onChange }: { onChange: (window: TimeWindow) => void
             emit(p, customFrom, customTo)
           }
         }}
-        className="text-xs bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-2.5 py-1 focus:outline-none focus:border-blue-500"
+        className="text-xs bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-2.5 py-1 focus:outline-hidden focus:border-blue-500"
       >
         {TIME_RANGES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
       </select>
@@ -164,7 +164,7 @@ function TimeRangeControl({ onChange }: { onChange: (window: TimeWindow) => void
               setCustomFrom(v)
               applyCustom(v, customTo)
             }}
-            className="text-xs bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+            className="text-xs bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
           />
           <span className="text-xs text-gray-500">to</span>
           <input
@@ -176,7 +176,7 @@ function TimeRangeControl({ onChange }: { onChange: (window: TimeWindow) => void
               setCustomTo(v)
               applyCustom(customFrom, v)
             }}
-            className="text-xs bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+            className="text-xs bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
           />
           {rangeError && <span className="text-xs text-red-400">{rangeError}</span>}
         </>
@@ -217,7 +217,7 @@ function Pagination({ page, totalPages, onChange }: { page: number; totalPages: 
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) => clsx(
-    'text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors',
+    'text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors',
     p === page
       ? 'bg-blue-600/30 border-blue-500 text-blue-200'
       : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white',
@@ -461,7 +461,7 @@ export default function Logs() {
           <select
             value={logger}
             onChange={e => { setLogger(e.target.value); setPage(1) }}
-            className="text-xs bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-2.5 py-1 focus:outline-none focus:border-blue-500"
+            className="text-xs bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-2.5 py-1 focus:outline-hidden focus:border-blue-500"
           >
             <option value="">All loggers</option>
             {stats.loggers.map(l => (
@@ -477,7 +477,7 @@ export default function Logs() {
           value={search}
           onChange={e => { setSearch(e.target.value); setPage(1) }}
           onKeyDown={e => e.key === 'Enter' && fetchLogs()}
-          className="text-xs bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1 w-52 focus:outline-none focus:border-blue-500"
+          className="text-xs bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1 w-52 focus:outline-hidden focus:border-blue-500"
         />
 
         {/* Time range */}
@@ -491,7 +491,7 @@ export default function Logs() {
               value={liveLevel}
               onChange={e => handleSetLevel(e.target.value)}
               disabled={levelChanging}
-              className="bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500 disabled:opacity-50"
+              className="bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500 disabled:opacity-50"
             >
               <option value="DEBUG">DEBUG</option>
               <option value="INFO">INFO</option>
@@ -518,7 +518,7 @@ export default function Logs() {
             id="logs-per-page"
             value={pageSize}
             onChange={e => changePageSize(Number(e.target.value))}
-            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
           >
             {PAGE_SIZE_OPTIONS.map(size => (
               <option key={size} value={size}>{size}</option>
@@ -569,14 +569,14 @@ export default function Logs() {
                           {r.level}
                         </span>
                       </td>
-                      <td className="px-3 py-1.5 text-gray-400 truncate max-w-[9rem]" title={r.logger}>
+                      <td className="px-3 py-1.5 text-gray-400 truncate max-w-36" title={r.logger}>
                         {shortLogger(r.logger)}
                       </td>
                       <td className="px-3 py-1.5 text-gray-200 max-w-0">
                         <div className="flex items-center gap-2">
                           <span className="truncate">{r.message}</span>
                           {r.exc_info && (
-                            <span className="flex-shrink-0 text-red-400 opacity-60 text-xs">▼</span>
+                            <span className="shrink-0 text-red-400 opacity-60 text-xs">▼</span>
                           )}
                         </div>
                       </td>

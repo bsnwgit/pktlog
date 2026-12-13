@@ -95,7 +95,7 @@ function Pagination({ page, totalPages, onChange }: { page: number; totalPages: 
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) =>
-    `text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors ${
+    `text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors ${
       p === page
         ? 'bg-blue-600/30 border-blue-500 text-blue-200'
         : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white'
@@ -331,7 +331,7 @@ export default function SyslogExplorer() {
           <select
             value={severityMax}
             onChange={e => setSeverityMax(e.target.value)}
-            className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-hidden focus:border-blue-500"
           >
             {SEV_OPTIONS.map(o => (
               <option key={o.value} value={o.value}>{o.label}</option>
@@ -348,7 +348,7 @@ export default function SyslogExplorer() {
               value={qDraft}
               onChange={e => setQDraft(e.target.value)}
               placeholder="Search message text…"
-              className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500"
+              className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:border-blue-500"
             />
             <button
               type="submit"
@@ -377,7 +377,7 @@ export default function SyslogExplorer() {
               value={fieldDraft[f.key]}
               onChange={e => setFieldDraft(d => ({ ...d, [f.key]: e.target.value }))}
               placeholder={f.placeholder}
-              className={`bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 ${f.width} ${f.mono ? 'font-mono' : ''}`}
+              className={`bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:border-blue-500 ${f.width} ${f.mono ? 'font-mono' : ''}`}
             />
           ))}
           <label className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors cursor-pointer select-none">
@@ -415,7 +415,7 @@ export default function SyslogExplorer() {
               id="explorer-results-per-page"
               value={pageSize}
               onChange={e => changePageSize(Number(e.target.value))}
-              className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+              className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
             >
               {PAGE_SIZE_OPTIONS.map(size => (
                 <option key={size} value={size}>{size}</option>

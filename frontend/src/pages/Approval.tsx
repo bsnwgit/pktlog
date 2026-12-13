@@ -93,7 +93,7 @@ export default function Approval() {
     catch (e: any) { setError(e.message ?? 'Action failed') }
   }
 
-  const InputCls = 'w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500'
+  const InputCls = 'w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500'
   const waiting = pending.filter(p => !p.ignored).length
 
   return (
