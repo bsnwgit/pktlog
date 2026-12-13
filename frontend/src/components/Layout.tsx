@@ -46,17 +46,17 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
             <div>
               <label className="text-xs text-white block mb-1">Current Password</label>
               <input type="password" value={currentPw} onChange={e => setCurrentPw(e.target.value)} required autoFocus
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
             </div>
             <div>
               <label className="text-xs text-white block mb-1">New Password</label>
               <input type="password" value={newPw} onChange={e => setNewPw(e.target.value)} required
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
             </div>
             <div>
               <label className="text-xs text-white block mb-1">Confirm New Password</label>
               <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} required
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
             </div>
             {error && <p className="text-red-400 text-xs">{error}</p>}
             <div className="flex justify-end gap-3 pt-2">
@@ -115,7 +115,7 @@ function AutoRefreshControl() {
         <select
           value={intervalSec}
           onChange={e => setIntervalSec(Number(e.target.value))}
-          className="text-xs bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+          className="text-xs bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
         >
           {INTERVALS.map(i => (
             <option key={i.value} value={i.value}>{i.label}</option>
@@ -199,7 +199,7 @@ export default function Layout({ children, chromeless = false }: { children: Rea
 
       <aside
         className={clsx(
-          'f-drawer w-[min(82vw,320px)] md:w-[210px] flex-shrink-0 border-r border-gray-800 flex flex-col',
+          'f-drawer w-[min(82vw,320px)] md:w-[210px] shrink-0 border-r border-gray-800 flex flex-col',
           // Off-canvas overlay on a phone, the desk sidebar from md up. The
           // md: resets are what keep the desktop rendering unchanged.
           //
@@ -233,10 +233,10 @@ export default function Layout({ children, chromeless = false }: { children: Rea
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) => clsx(
-                  'flex items-center gap-3 pl-3 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+                  'flex items-center gap-3 pl-3 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
                   isActive
-                    ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                    : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent',
+                    ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                    : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent',
                 )}
               >
                 <span className="text-xs w-3.5 text-center leading-none">{icon}</span>
@@ -255,10 +255,10 @@ export default function Layout({ children, chromeless = false }: { children: Rea
           <NavLink
             to="/documentation"
             className={({ isActive }) => clsx(
-              'flex items-center gap-3 pl-3 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+              'flex items-center gap-3 pl-3 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
               isActive
-                ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent',
+                ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent',
             )}
           >
             <span className="text-xs w-3.5 text-center leading-none">❐</span>
@@ -292,7 +292,7 @@ export default function Layout({ children, chromeless = false }: { children: Rea
       </aside>
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="h-12 flex-shrink-0 border-b border-gray-800 flex items-center px-4 md:px-6 gap-3 md:gap-5">
+        <header className="h-12 shrink-0 border-b border-gray-800 flex items-center px-4 md:px-6 gap-3 md:gap-5">
           {/* On the desk this bar holds a status readout and little else, so
               the drawer control and the lockup fit into it without displacing
               anything that was already there. */}
@@ -320,7 +320,7 @@ export default function Layout({ children, chromeless = false }: { children: Rea
         <UpdateBanner />
         <main className="flex-1 overflow-auto p-5">
           {managedMode && (
-        <div className="flex-shrink-0 bg-orange-950/30 border-b border-orange-800/30 px-5 py-1.5 flex items-center gap-2">
+        <div className="shrink-0 bg-orange-950/30 border-b border-orange-800/30 px-5 py-1.5 flex items-center gap-2">
           <span style={{fontSize:'13px'}}>&#128274;</span>
           <span className="text-xs text-orange-300 font-semibold">Managed Mode</span>
           <span className="text-xs text-orange-400/70">&#8212; Direct URL access is restricted. Traffic routes through pktHub.</span>

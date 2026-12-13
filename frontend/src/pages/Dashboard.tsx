@@ -255,7 +255,7 @@ export default function Dashboard() {
                       <p className="text-xs text-gray-500 font-mono"><IpLink ip={h.source_ip} /></p>
                     )}
                   </div>
-                  <span className="text-sm text-gray-300 tabular-nums ml-4 flex-shrink-0">
+                  <span className="text-sm text-gray-300 tabular-nums ml-4 shrink-0">
                     {h.count.toLocaleString()}
                   </span>
                 </div>
@@ -279,14 +279,14 @@ export default function Dashboard() {
             ) : (
               stats?.collector_last_seen.map((c, i) => (
                 <div key={i} className="px-5 py-3 flex items-center gap-3">
-                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${collectorDot(c.last_seen)}`} />
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${collectorDot(c.last_seen)}`} />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-white truncate">
                       {c.collector_name || c.collector_ip}
                     </p>
                     <p className="text-xs text-gray-500 font-mono">{c.collector_ip}</p>
                   </div>
-                  <span className="text-xs text-gray-400 flex-shrink-0">{fmtLastSeen(c.last_seen, timezone)}</span>
+                  <span className="text-xs text-gray-400 shrink-0">{fmtLastSeen(c.last_seen, timezone)}</span>
                 </div>
               ))
             )}
